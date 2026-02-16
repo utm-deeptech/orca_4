@@ -1,0 +1,293 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="competition_pool_model">
+    <static>true</static>
+    
+    <!-- Water surface at z = 0 -->
+    <!-- Water surface visual (semi-transparent blue plane) -->
+    <link name="water_surface">
+      <visual name="visual">
+        <geometry>
+          <box><size>25.0 16.0 0.01</size></box>
+        </geometry>
+        <material>
+          <ambient>0.0 0.3 0.5 0.5</ambient>
+          <diffuse>0.0 0.5 0.8 0.6</diffuse>
+          <specular>1.0 1.0 1.0 0.8</specular>
+        </material>
+        <transparency>0.4</transparency>
+      </visual>
+      <pose>0 0 0 0 0 0</pose>
+    </link>
+    
+    <link name="gate">
+      <collision name="collision">
+        <geometry><mesh><uri>meshes/gate.dae</uri></mesh></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><mesh><uri>meshes/gate.dae</uri></mesh></geometry>
+      </visual>
+      <pose>0.5 -1 -1.5 1.57 0 1.57</pose>
+    </link>
+
+    <!-- Orange flare-->
+    <link name="orange_flare">
+      <visual name="visual">
+        <geometry><mesh><uri>meshes/orange_flare.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><mesh><uri>meshes/orange_flare.dae</uri></mesh></geometry>
+      </collision>
+      <pose>-8 4 -1.37 1.57 0 0</pose>
+    </link>
+
+    <!-- Blue flare-->
+    <link name="blue_flare">
+      <visual name="visual">
+        <geometry><mesh><uri>meshes/blue_flare.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><mesh><uri>meshes/blue_flare.dae</uri></mesh></geometry>
+      </collision>
+      <pose>6 2 -1.45 1.57 0 0</pose>
+    </link>
+
+    <!-- Red flare-->
+    <link name="red_flare">
+      <visual name="visual">
+        <geometry><mesh><uri>meshes/red_flare.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><mesh><uri>meshes/red_flare.dae</uri></mesh></geometry>
+      </collision>
+      <pose>0 4 -1.45 1.57 0 0</pose>
+    </link>
+
+    <!-- Yellow flare -->
+    <link name="yellow_flare">
+      <visual name="visual">
+        <geometry><mesh><uri>meshes/yellow_flare.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><mesh><uri>meshes/yellow_flare.dae</uri></mesh></geometry>
+      </collision>
+      <pose>-1 -2 -1.45 1.57 0 0</pose>
+    </link>
+
+    <!-- Blue drum -->
+    <link name="blue_drum">
+      <visual name="visual">
+        <geometry><mesh><uri>meshes/blue_drum.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><mesh><uri>meshes/blue_drum.dae</uri></mesh></geometry>
+      </collision>
+      <pose>11 6 -1.3 1.57 0 0</pose>
+    </link>
+
+    <!-- Red drums-->
+    <link name="red_drum_1">
+      <visual name="visual">
+        <geometry><mesh><uri>meshes/red_drum.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><mesh><uri>meshes/red_drum.dae</uri></mesh></geometry>
+      </collision>
+      <pose>4 3 -1.3 1.57 0 0</pose>
+    </link>
+
+    <link name="red_drum_2">
+      <visual name="visual">
+        <geometry><mesh><uri>meshes/red_drum.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><mesh><uri>meshes/red_drum.dae</uri></mesh></geometry>
+      </collision>
+      <pose>4 0 -1.3 1.57 0 0</pose>
+    </link>
+
+    <link name="red_drum_3">
+      <visual name="visual">
+        <geometry><mesh><uri>meshes/red_drum.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><mesh><uri>meshes/red_drum.dae</uri></mesh></geometry>
+      </collision>
+      <pose>4 -3 -1.3 1.57 0 0</pose>
+    </link>
+
+    <link name="red_drum_4">
+      <visual name="visual">
+        <geometry><mesh><uri>meshes/red_drum.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><mesh><uri>meshes/red_drum.dae</uri></mesh></geometry>
+      </collision>
+      <pose>4 -6 -1.3 1.57 0 0</pose>
+    </link>
+
+    <!-- Starting Zone - Red Frame 1.4m x 1.4m at water surface -->
+    <link name="starting_zone">
+      <!-- Top bar -->
+      <visual name="top_bar">
+        <geometry><box><size>1.4 0.05 0.05</size></box></geometry>
+        <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material>
+        <pose>0 0.675 0 0 0 0</pose>
+      </visual>
+      <collision name="top_bar_collision">
+        <geometry><box><size>1.4 0.05 0.05</size></box></geometry>
+        <pose>0 0.675 0 0 0 0</pose>
+      </collision>
+      
+      <!-- Bottom bar -->
+      <visual name="bottom_bar">
+        <geometry><box><size>1.4 0.05 0.05</size></box></geometry>
+        <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material>
+        <pose>0 -0.675 0 0 0 0</pose>
+      </visual>
+      <collision name="bottom_bar_collision">
+        <geometry><box><size>1.4 0.05 0.05</size></box></geometry>
+        <pose>0 -0.675 0 0 0 0</pose>
+      </collision>
+      
+      <!-- Left bar -->
+      <visual name="left_bar">
+        <geometry><box><size>0.05 1.4 0.05</size></box></geometry>
+        <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material>
+        <pose>-0.675 0 0 0 0 0</pose>
+      </visual>
+      <collision name="left_bar_collision">
+        <geometry><box><size>0.05 1.4 0.05</size></box></geometry>
+        <pose>-0.675 0 0 0 0 0</pose>
+      </collision>
+      
+      <!-- Right bar -->
+      <visual name="right_bar">
+        <geometry><box><size>0.05 1.4 0.05</size></box></geometry>
+        <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material>
+        <pose>0.675 0 0 0 0 0</pose>
+      </visual>
+      <collision name="right_bar_collision">
+        <geometry><box><size>0.05 1.4 0.05</size></box></geometry>
+        <pose>0.675 0 0 0 0 0</pose>
+      </collision>
+      
+      <!-- Main pose: centered at back wall, at water surface -->
+      <pose>-11.875 0 0 0 0 0</pose>
+    </link>
+    
+    
+    <!-- Left slope -->
+    <link name="shallow_floor_left">
+      <collision name="collision">
+        <geometry><box><size>12.5 16.0 0.5</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>12.5 16</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>materials/textures/Entire.png</albedo_map>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <pose>-6.25 0 -1.4 0 0.032 0</pose>
+    </link>
+
+    <!-- Right slope-->
+    <link name="shallow_floor_right">
+      <collision name="collision">
+        <geometry><box><size>12.5 16.0 0.5</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>12.5 16</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>materials/textures/Entire.png</albedo_map>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <pose>6.25 0 -1.4 0 -0.032 0</pose>
+    </link>
+
+    <!-- Center deep floor -->
+    <link name="pool_floor_center">
+      <collision name="collision">
+        <geometry><box><size>1 16.0 0.5</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>1 16</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>materials/textures/Entire.png</albedo_map>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <pose>0 0 -1.6 0 0 0</pose>
+    </link>
+
+    <!-- Pool walls -->
+    <link name="wall_left">
+      <collision name="collision"><geometry><box><size>0.3 16.0 2.5</size></box></geometry></collision>
+      <visual name="visual">
+        <geometry><box><size>0.3 16.0 2.0</size></box></geometry>
+        <material><ambient>0 0.1 0.3 1</ambient><diffuse>0 0.15 0.4 1</diffuse></material>
+      </visual>
+      <pose>-12.5 0 -0.6 0 0 0</pose>
+    </link>
+
+    <link name="wall_right">
+      <collision name="collision"><geometry><box><size>0.3 16.0 2.5</size></box></geometry></collision>
+      <visual name="visual">
+        <geometry><box><size>0.3 16.0 2.0</size></box></geometry>
+        <material><ambient>0 0.1 0.3 1</ambient><diffuse>0 0.15 0.4 1</diffuse></material>
+      </visual>
+      <pose>12.5 0 -0.6 0 0 0</pose>
+    </link>
+
+    <link name="wall_back">
+      <collision name="collision"><geometry><box><size>25.0 0.3 2.5</size></box></geometry></collision>
+      <visual name="visual">
+        <geometry><box><size>25.0 0.3 2.0</size></box></geometry>
+        <material><ambient>0 0.1 0.3 1</ambient><diffuse>0 0.15 0.4 1</diffuse></material>
+      </visual>
+      <pose>0 -8 -0.6 0 0 0</pose>
+    </link>
+
+    <link name="wall_front">
+      <collision name="collision"><geometry><box><size>25.0 0.3 2.5</size></box></geometry></collision>
+      <visual name="visual">
+        <geometry><box><size>25.0 0.3 2.0</size></box></geometry>
+        <material><ambient>0 0.1 0.3 1</ambient><diffuse>0 0.15 0.4 1</diffuse></material>
+      </visual>
+      <pose>0 8 -0.6 0 0 0</pose>
+    </link>
+
+  </model>
+</sdf>
